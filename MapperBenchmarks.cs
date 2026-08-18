@@ -1,4 +1,5 @@
 using BenchmarkDotNet.Attributes;
+using Microsoft.Extensions.Logging;
 using TwinifyBenchmarks.Models;
 using TwinifyBenchmarks.Profiles;
 using AutoMapperLib = AutoMapper;
@@ -26,13 +27,24 @@ public class MapperBenchmarks
     [GlobalSetup]
     public void Setup()
     {
-        _twinifyMapper = new Twinify.Mapper(new Twinify.MappingProfile[] { new TwinifyUserProfile() });
+        _twinifyMapper = new Twinify.Mapper(
+            new Twinify.MappingProfile[]
+            {
+            new TwinifyUserProfile()
+            });
 
-        var autoMapperConfig = new AutoMapperLib.MapperConfiguration(cfg => cfg.AddProfile<AutoMapperUserProfile>());
+        using var loggerFactory = LoggerFactory.Create(builder => { });
+
+        var autoMapperConfig = new AutoMapperLib.MapperConfiguration(
+            cfg => cfg.AddProfile<AutoMapperUserProfile>(),
+            loggerFactory);
+
         _autoMapper = autoMapperConfig.CreateMapper();
 
         _singleUser = BuildUser(1);
-        _bulkUsers = Enumerable.Range(1, BulkSize).Select(BuildUser).ToList();
+        _bulkUsers = Enumerable.Range(1, BulkSize)
+            .Select(BuildUser)
+            .ToList();
     }
 
     private static User BuildUser(int seed) => new()

@@ -13,12 +13,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.14.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
 
     <!-- Pinned to 14.0.0 - the last MIT-licensed AutoMapper release. Versions 15.0.0+ require either
          accepting the RPL-1.5 license or a paid commercial license; pinning here avoids that question
          entirely for what is just a local benchmark. -->
-    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="AutoMapper" Version="16.2.0" />
 
     <!--
       Twinify itself. Once you've published Twinify.Abstractions/Twinify to NuGet, this is all you need:
