@@ -34,8 +34,8 @@
 
       (adjust the relative path to match where you actually cloned it relative to this project)
     -->
-    <PackageReference Include="Twinify" Version="1.0.0" />
-    <PackageReference Include="Twinify.Abstractions" Version="1.0.0" />
+    <PackageReference Include="Twinify" Version="1.0.2" />
+    <PackageReference Include="Twinify.Abstractions" Version="1.0.2" />
   </ItemGroup>
 
 </Project>
