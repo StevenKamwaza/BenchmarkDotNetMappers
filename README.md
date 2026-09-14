@@ -1,16 +1,11 @@
 # TwinifyBenchmarks
 
-A standalone BenchmarkDotNet project comparing [Twinify](https://github.com/stevenkamwaza/twinify)
-against AutoMapper 14.0.0 (the last MIT-licensed release, before its dual RPL/commercial license kicked
-in at 15.0.0). Deliberately kept separate from the Twinify repo/solution itself, since a benchmark
-harness has a different lifecycle and dependency set than the library it's testing.
+A standalone BenchmarkDotNet project comparing published [Twinify](https://www.nuget.org/packages/Twinify) **1.1.0**
+against published [AutoMapper](https://www.nuget.org/packages/AutoMapper) **16.2.0**. It is kept separate from the
+Twinify repo so the harness can pin NuGet versions independently of local library work.
 
-## Before running
-
-This project references the `Twinify` and `Twinify.Abstractions` NuGet packages directly. If you
-haven't published them yet (or want to benchmark your local working copy instead), open
-`TwinifyBenchmarks.csproj` and swap the `PackageReference`s for `ProjectReference`s pointing at your
-Twinify checkout - see the comment in that file for the exact lines.
+Both libraries are referenced as NuGet packages in `TwinifyBenchmarks.csproj`. Profiles are configured the same way
+in `Profiles/TwinifyUserProfile.cs` and `Profiles/AutoMapperUserProfile.cs`.
 
 ## Running it
 
@@ -18,8 +13,7 @@ Twinify checkout - see the comment in that file for the exact lines.
 dotnet run -c Release
 ```
 
-Must be `-c Release` - BenchmarkDotNet won't produce trustworthy numbers (and will warn loudly) from a
-Debug build.
+Must be `-c Release` — BenchmarkDotNet will not produce trustworthy numbers (and will warn loudly) from a Debug build.
 
 ## Where the results go
 
@@ -35,16 +29,15 @@ BenchmarkResults/
 ```
 
 The `.txt` log is written with `AutoFlush` on, so you can `tail -f` it (or just open it in an editor)
-while the benchmark is still running - and whatever's already written stays on disk even if the
+while the benchmark is still running — and whatever is already written stays on disk even if the
 process is interrupted partway through.
 
 ## What's being measured
 
-`MapperBenchmarks.cs` runs four scenarios, each configured identically in both libraries
-(`Profiles/TwinifyUserProfile.cs` vs `Profiles/AutoMapperUserProfile.cs`):
+`MapperBenchmarks.cs` runs four scenarios, each configured identically in both libraries:
 
 - Single `User -> UserDto` map (one level of nesting via `Address`, plus a `List<Order>` collection)
 - The same map run 1,000 times in a loop
 
-`[MemoryDiagnoser]` is enabled, so the results table includes an `Allocated` column alongside timing -
+`[MemoryDiagnoser]` is enabled, so the results table includes an `Allocated` column alongside timing —
 under real load, allocations (and the GC pressure they cause) usually matter as much as raw speed.

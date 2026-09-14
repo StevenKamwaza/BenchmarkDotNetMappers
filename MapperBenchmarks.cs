@@ -1,16 +1,18 @@
+using AutoMapper;
 using BenchmarkDotNet.Attributes;
 using Microsoft.Extensions.Logging;
+using Twinify;
 using TwinifyBenchmarks.Models;
 using TwinifyBenchmarks.Profiles;
-using AutoMapperLib = AutoMapper;
+using TwinifyMapper = Twinify.Mapper;
 
 namespace TwinifyBenchmarks;
 
 /// <summary>
-/// Compares Twinify against AutoMapper 14.0.0 (the last MIT-licensed release) across two shapes:
-/// a single User -&gt; UserDto map (with one level of nesting for Address, plus a collection of Orders),
-/// and a bulk run of 1,000 of the same. [MemoryDiagnoser] reports allocations alongside timing, since
-/// allocation count matters as much as raw speed under real load (GC pressure).
+/// Compares published Twinify 1.1.0 against published AutoMapper 16.2.0 across two shapes:
+/// a single User -&gt; UserDto map (nested Address plus a collection of Orders), and a bulk run of
+/// 1,000 of the same. [MemoryDiagnoser] reports allocations alongside timing, since allocation
+/// count matters as much as raw speed under real load (GC pressure).
 /// </summary>
 [MemoryDiagnoser]
 [RankColumn]
@@ -18,8 +20,8 @@ public class MapperBenchmarks
 {
     private const int BulkSize = 1_000;
 
-    private Twinify.Mapper _twinifyMapper = null!;
-    private AutoMapperLib.IMapper _autoMapper = null!;
+    private Twinify.IMapper _twinifyMapper = null!;
+    private AutoMapper.IMapper _autoMapper = null!;
 
     private User _singleUser = null!;
     private List<User> _bulkUsers = null!;
@@ -27,15 +29,11 @@ public class MapperBenchmarks
     [GlobalSetup]
     public void Setup()
     {
-        _twinifyMapper = new Twinify.Mapper(
-            new Twinify.MappingProfile[]
-            {
-            new TwinifyUserProfile()
-            });
+        _twinifyMapper = new TwinifyMapper([new TwinifyUserProfile()]);
 
-        using var loggerFactory = LoggerFactory.Create(builder => { });
+        using var loggerFactory = LoggerFactory.Create(_ => { });
 
-        var autoMapperConfig = new AutoMapperLib.MapperConfiguration(
+        var autoMapperConfig = new MapperConfiguration(
             cfg => cfg.AddProfile<AutoMapperUserProfile>(),
             loggerFactory);
 

@@ -13,29 +13,13 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
 
-    <!-- Pinned to 14.0.0 - the last MIT-licensed AutoMapper release. Versions 15.0.0+ require either
-         accepting the RPL-1.5 license or a paid commercial license; pinning here avoids that question
-         entirely for what is just a local benchmark. -->
+    <!-- Published packages only: AutoMapper 16.2.0 vs Twinify 1.1.0. Twinify.Abstractions is
+         pulled in by Twinify; AutoMapper 16 requires an ILoggerFactory at configuration time. -->
     <PackageReference Include="AutoMapper" Version="16.2.0" />
-
-    <!--
-      Twinify itself. Once you've published Twinify.Abstractions/Twinify to NuGet, this is all you need:
-
-        <PackageReference Include="Twinify" Version="1.0.0" />
-        <PackageReference Include="Twinify.Abstractions" Version="1.0.0" />
-
-      Until then (or if you'd rather benchmark against your local working copy), comment those out and
-      use ProjectReference instead, pointing at wherever you have the Twinify repo checked out:
-
-        <ProjectReference Include="..\Twinify\Twinify\Twinify.csproj" />
-        <ProjectReference Include="..\Twinify\Twinify.Abstractions\Twinify.Abstractions.csproj" />
-
-      (adjust the relative path to match where you actually cloned it relative to this project)
-    -->
-    <PackageReference Include="Twinify" Version="1.0.2" />
-    <PackageReference Include="Twinify.Abstractions" Version="1.0.2" />
+    <PackageReference Include="Twinify" Version="1.1.0" />
   </ItemGroup>
 
 </Project>
