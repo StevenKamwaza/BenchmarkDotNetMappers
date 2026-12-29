@@ -1,0 +1,126 @@
+name: Update dependencies
+
+# Dependabot cannot check more often than daily, and it cannot change target frameworks.
+# This job fills both gaps: every 6 hours it looks up current NuGet versions and GA .NET
+# releases, then opens or refreshes one pull request when anything is behind.
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-dependencies
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      UPDATE_BRANCH: automation/nuget-and-frameworks
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - uses: ./.github/actions/setup-frameworks
+
+      - name: Update target frameworks and NuGet packages
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import json, os, re, urllib.request
+          from pathlib import Path
+
+          csproj_path = Path("TwinifyBenchmarks.csproj")
+          text = csproj_path.read_text(encoding="utf-8")
+          frameworks = os.environ["BenchmarkFrameworks"]
+
+          updated, count = re.subn(
+              r"(<BenchmarkFrameworks Condition=\"'\$\(BenchmarkFrameworks\)' == ''\">)[^<]+(</BenchmarkFrameworks>)",
+              rf"\g<1>{frameworks}\2",
+              text,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("Could not find the default BenchmarkFrameworks value in TwinifyBenchmarks.csproj.")
+          text = updated
+
+          packages = re.findall(
+              r'<PackageReference\s+Include="([^"]+)"\s+Version="([^"]+)"',
+              text,
+          )
+          if not packages:
+              raise SystemExit("No PackageReference entries found.")
+
+          def latest_stable(package_id: str) -> str | None:
+              url = f"https://api.nuget.org/v3-flatcontainer/{package_id.lower()}/index.json"
+              with urllib.request.urlopen(url) as response:
+                  versions = json.load(response)["versions"]
+              stable = [v for v in versions if "-" not in v]
+              return stable[-1] if stable else None
+
+          for package_id, current in packages:
+              latest = latest_stable(package_id)
+              if not latest or latest == current:
+                  print(f"{package_id}: {current} (current)")
+                  continue
+              print(f"{package_id}: {current} -> {latest}")
+              text, replaced = re.subn(
+                  rf'(<PackageReference\s+Include="{re.escape(package_id)}"\s+Version=")[^"]+(")',
+                  rf"\g<1>{latest}\2",
+                  text,
+                  count=1,
+              )
+              if replaced != 1:
+                  raise SystemExit(f"Could not update {package_id} in TwinifyBenchmarks.csproj.")
+
+          csproj_path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Open or refresh the update pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if git diff --quiet -- TwinifyBenchmarks.csproj; then
+            echo "NuGet packages and target frameworks are already current."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$UPDATE_BRANCH"
+          git add TwinifyBenchmarks.csproj
+          git commit -m "Update NuGet packages and target frameworks"
+          git push --force origin "$UPDATE_BRANCH"
+
+          gh label create dependencies --color "0366d6" --description "Automated dependency or framework update" --force
+
+          if gh pr view "$UPDATE_BRANCH" --json state --jq .state 2>/dev/null | grep -qx OPEN; then
+            echo "Refreshed the existing update pull request."
+          else
+            gh pr create \
+              --base master \
+              --head "$UPDATE_BRANCH" \
+              --label dependencies \
+              --title "Update NuGet packages and target frameworks" \
+              --body "$(cat <<'EOF'
+          Automated update from NuGet and the .NET release index.
+
+          - NuGet packages, including Twinify and Twinify.Abstractions, are moved to the latest stable versions.
+          - Default target frameworks follow every generally available .NET release from .NET 8 upwards.
+
+          CI must pass before this can merge. Merge it manually after review.
+          EOF
+          )"
+          fi

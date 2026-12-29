@@ -1,0 +1,84 @@
+name: Dependabot auto-merge
+
+# Dependabot opens the pull request. After 48 hours this job re-runs code inspection,
+# security checks, and compatibility checks, then merges only if every gate still passes.
+on:
+  schedule:
+    - cron: "15 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  security-events: read
+
+concurrency:
+  group: dependabot-auto-merge
+  cancel-in-progress: false
+
+jobs:
+  find:
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    outputs:
+      prs: ${{ steps.list.outputs.prs }}
+    steps:
+      - name: List Dependabot pull requests that have been open for 48 hours
+        id: list
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          prs=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 50 --json number,author,createdAt,isDraft \
+            --jq '[.[]
+              | select(.isDraft | not)
+              | select(.author.login == "dependabot[bot]" or .author.login == "app/dependabot")
+              | select((now - (.createdAt | fromdateiso8601)) >= (48 * 60 * 60))
+              | .number]')
+
+          echo "Eligible Dependabot pull requests: $prs"
+          echo "prs=$prs" >> "$GITHUB_OUTPUT"
+
+  merge:
+    needs: find
+    if: needs.find.outputs.prs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        pr: ${{ fromJson(needs.find.outputs.prs) }}
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Check out the Dependabot pull request
+        run: gh pr checkout "${{ matrix.pr }}"
+
+      - uses: ./.github/actions/setup-frameworks
+
+      - name: Inspect, scan, and verify the update
+        id: gates
+        continue-on-error: true
+        run: bash .github/scripts/check-dependency-update.sh origin/master
+
+      - name: Merge or leave for review
+        run: |
+          set -euo pipefail
+          if [ "${{ steps.gates.outcome }}" = "success" ]; then
+            gh pr merge "${{ matrix.pr }}" --merge --delete-branch
+            echo "Merged Dependabot PR #${{ matrix.pr }} after 48 hours and a clean gate run."
+          else
+            body="Auto-merge skipped: code inspection, security, or compatibility checks failed. This pull request stays open for manual review."
+            if ! gh pr view "${{ matrix.pr }}" --json comments --jq '.comments[].body' | grep -Fqx "$body"; then
+              gh pr comment "${{ matrix.pr }}" --body "$body"
+            fi
+            exit 1
+          fi

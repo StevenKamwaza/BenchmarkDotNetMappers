@@ -1,0 +1,35 @@
+name: Dependency gates
+
+# Runs on Dependabot pull requests so inspection, security, and compatibility results
+# are visible during the 48-hour review window. Auto-merge re-runs the same checks.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+  security-events: read
+
+jobs:
+  review:
+    if: github.actor == 'dependabot[bot]' || github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure
+
+      - uses: ./.github/actions/setup-frameworks
+
+      - name: Inspect, scan, and verify the update
+        run: bash .github/scripts/check-dependency-update.sh "origin/${{ github.base_ref }}"

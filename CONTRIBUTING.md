@@ -79,6 +79,19 @@ Add a `[Benchmark]` method to `MapperBenchmarks.cs`, then give it a title in `Sc
 `Reporting/ReadmeReport.cs`. If it needs new models, extend `IMapperContender`, and cover the new output in
 `Verification.cs`.
 
+## Automated updates
+
+Dependabot checks NuGet and GitHub Actions once a day, which is the fastest schedule GitHub allows. A separate
+workflow checks NuGet and generally available .NET releases every 6 hours, then opens or refreshes one pull request
+when a package or target framework is behind. Twinify and Twinify.Abstractions are updated together.
+
+Dependabot pull requests stay open for 48 hours. During that time, and again just before merge, the repository
+inspects the changed files, scans for known vulnerabilities, and checks that every mapper still produces the
+hand-written result on every measured framework. If those gates pass, the Dependabot pull request is merged
+automatically. If any gate fails, it stays open for manual review.
+
+The 6-hour NuGet and target-framework pull request is not merged automatically.
+
 ## Please don't commit results
 
 `results/` and the generated part of `README.md` are updated by CI, so that all published numbers come from the same

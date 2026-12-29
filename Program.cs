@@ -87,5 +87,5 @@ static string FindRepositoryRoot()
     }
 
     return directory?.FullName
-        ?? throw new InvalidOperationException("Run this from inside the TwinifyBenchmarks repository.");
+        ?? throw new InvalidOperationException("Run this from inside the repository.");
 }

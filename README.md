@@ -1,7 +1,7 @@
 # .NET object mapper benchmarks
 
-[![Benchmarks](https://github.com/StevenKamwaza/TwinifyBenchmarks/actions/workflows/benchmarks.yml/badge.svg)](https://github.com/StevenKamwaza/TwinifyBenchmarks/actions/workflows/benchmarks.yml)
-[![CI](https://github.com/StevenKamwaza/TwinifyBenchmarks/actions/workflows/ci.yml/badge.svg)](https://github.com/StevenKamwaza/TwinifyBenchmarks/actions/workflows/ci.yml)
+[![Benchmarks](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/benchmarks.yml/badge.svg)](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/benchmarks.yml)
+[![CI](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/ci.yml/badge.svg)](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
@@ -20,23 +20,23 @@ _Last measured 2026-12-29. BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10248
 
 ### Mapping one user
 
-| Mapper | .NET 11 | vs hand-written | Allocated |
-|:--|--:|--:|--:|
-| Hand-written | 263.3 ns | 1.00x | 744 B |
-| Twinify | 324.0 ns | 1.23x | 808 B |
-| Mapster | 330.6 ns | 1.26x | 744 B |
-| AutoMapper | 379.4 ns | 1.44x | 800 B |
-| Mapperly | 474.9 ns | 1.80x | 864 B |
+| Mapper | .NET 8 | .NET 9 | .NET 10 | .NET 11 | vs hand-written | Allocated |
+|:--|--:|--:|--:|--:|--:|--:|
+| Hand-written | 389.4 ns | 585.4 ns | 460.0 ns | 191.0 ns | 1.00x | 744 B |
+| Mapperly | 415.7 ns | 442.5 ns | 454.1 ns | 200.1 ns | 1.05x | 864 B |
+| Mapster | 713.2 ns | 524.2 ns | 404.0 ns | 209.2 ns | 1.10x | 744 B |
+| AutoMapper | 386.3 ns | 951.4 ns | 334.4 ns | 233.8 ns | 1.22x | 800 B |
+| Twinify | 649.9 ns | 553.2 ns | 454.3 ns | 291.1 ns | 1.52x | 808 B |
 
 ### Mapping 1,000 users
 
-| Mapper | .NET 11 | vs hand-written | Allocated |
-|:--|--:|--:|--:|
-| Hand-written | 328.75 µs | 1.00x | 742.17 KB |
-| Mapster | 466.79 µs | 1.42x | 742.17 KB |
-| Mapperly | 467.87 µs | 1.42x | 859.36 KB |
-| Twinify | 475.17 µs | 1.45x | 804.67 KB |
-| AutoMapper | 520.02 µs | 1.58x | 796.86 KB |
+| Mapper | .NET 8 | .NET 9 | .NET 10 | .NET 11 | vs hand-written | Allocated |
+|:--|--:|--:|--:|--:|--:|--:|
+| Hand-written | 763.36 µs | 764.75 µs | 548.65 µs | 262.57 µs | 1.00x | 742.17 KB |
+| Mapster | 578.69 µs | 657.41 µs | 442.24 µs | 277.04 µs | 1.06x | 742.17 KB |
+| Mapperly | 500.09 µs | 687.17 µs | 526.30 µs | 350.31 µs | 1.33x | 859.36 KB |
+| Twinify | 1.06 ms | 541.19 µs | 556.03 µs | 365.28 µs | 1.39x | 804.67 KB |
+| AutoMapper | 643.66 µs | 1.08 ms | 591.66 µs | 539.99 µs | 2.06x | 796.86 KB |
 
 Times are means. Ordering, "vs hand-written" and "Allocated" are for .NET 11.
 
@@ -56,16 +56,73 @@ Times are means. Ordering, "vs hand-written" and "Allocated" are for .NET 11.
 
 | Scenario | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
 |:--|:--|--:|--:|--:|--:|
-| Mapping one user | Hand-written | 263.3 ns | 738.2 ns | 40.5 ns | 744 B |
-| Mapping one user | Twinify | 324.0 ns | 530.7 ns | 29.1 ns | 808 B |
-| Mapping one user | Mapster | 330.6 ns | 364.4 ns | 20.0 ns | 744 B |
-| Mapping one user | AutoMapper | 379.4 ns | 484.6 ns | 26.6 ns | 800 B |
-| Mapping one user | Mapperly | 474.9 ns | 772.8 ns | 42.4 ns | 864 B |
-| Mapping 1,000 users | Hand-written | 328.75 µs | 273.54 µs | 14.99 µs | 742.17 KB |
-| Mapping 1,000 users | Mapster | 466.79 µs | 2.23 ms | 122.30 µs | 742.17 KB |
-| Mapping 1,000 users | Mapperly | 467.87 µs | 958.47 µs | 52.54 µs | 859.36 KB |
-| Mapping 1,000 users | Twinify | 475.17 µs | 447.32 µs | 24.52 µs | 804.67 KB |
-| Mapping 1,000 users | AutoMapper | 520.02 µs | 1.86 ms | 102.15 µs | 796.86 KB |
+| Mapping one user | Hand-written | 191.0 ns | 26.5 ns | 39.6 ns | 744 B |
+| Mapping one user | Mapperly | 200.1 ns | 25.6 ns | 37.5 ns | 864 B |
+| Mapping one user | Mapster | 209.2 ns | 18.1 ns | 26.5 ns | 744 B |
+| Mapping one user | AutoMapper | 233.8 ns | 17.6 ns | 25.2 ns | 800 B |
+| Mapping one user | Twinify | 291.1 ns | 28.5 ns | 40.0 ns | 808 B |
+| Mapping 1,000 users | Hand-written | 262.57 µs | 19.40 µs | 27.83 µs | 742.17 KB |
+| Mapping 1,000 users | Mapster | 277.04 µs | 18.79 µs | 26.95 µs | 742.17 KB |
+| Mapping 1,000 users | Mapperly | 350.31 µs | 40.28 µs | 60.30 µs | 859.36 KB |
+| Mapping 1,000 users | Twinify | 365.28 µs | 50.45 µs | 75.52 µs | 804.67 KB |
+| Mapping 1,000 users | AutoMapper | 539.99 µs | 131.72 µs | 197.15 µs | 796.86 KB |
+
+</details>
+
+<details><summary>.NET 10: error, standard deviation and environment</summary>
+
+.NET 10.0.15, measured 2026-12-29. BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10248); 13th Gen Intel Core i7-1355U 1.70GHz, 1 CPU, 12 logical and 10 physical cores.
+
+| Scenario | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
+|:--|:--|--:|--:|--:|--:|
+| Mapping one user | AutoMapper | 334.4 ns | 29.0 ns | 40.7 ns | 800 B |
+| Mapping one user | Mapster | 404.0 ns | 65.3 ns | 89.3 ns | 744 B |
+| Mapping one user | Mapperly | 454.1 ns | 86.1 ns | 128.8 ns | 864 B |
+| Mapping one user | Twinify | 454.3 ns | 48.0 ns | 70.4 ns | 808 B |
+| Mapping one user | Hand-written | 460.0 ns | 38.1 ns | 57.0 ns | 664 B |
+| Mapping 1,000 users | Mapster | 442.24 µs | 33.18 µs | 48.63 µs | 742.17 KB |
+| Mapping 1,000 users | Mapperly | 526.30 µs | 59.00 µs | 86.48 µs | 859.36 KB |
+| Mapping 1,000 users | Hand-written | 548.65 µs | 37.86 µs | 55.50 µs | 664.05 KB |
+| Mapping 1,000 users | Twinify | 556.03 µs | 45.68 µs | 66.96 µs | 804.67 KB |
+| Mapping 1,000 users | AutoMapper | 591.66 µs | 87.09 µs | 124.90 µs | 796.86 KB |
+
+</details>
+
+<details><summary>.NET 9: error, standard deviation and environment</summary>
+
+.NET 9.0.23, measured 2026-12-29. BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10248); 13th Gen Intel Core i7-1355U 1.70GHz, 1 CPU, 12 logical and 10 physical cores.
+
+| Scenario | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
+|:--|:--|--:|--:|--:|--:|
+| Mapping one user | Mapperly | 442.5 ns | 66.5 ns | 99.6 ns | 864 B |
+| Mapping one user | Mapster | 524.2 ns | 73.2 ns | 109.6 ns | 744 B |
+| Mapping one user | Twinify | 553.2 ns | 93.6 ns | 140.1 ns | 808 B |
+| Mapping one user | Hand-written | 585.4 ns | 38.9 ns | 58.2 ns | 744 B |
+| Mapping one user | AutoMapper | 951.4 ns | 72.0 ns | 107.7 ns | 800 B |
+| Mapping 1,000 users | Twinify | 541.19 µs | 63.58 µs | 87.02 µs | 804.67 KB |
+| Mapping 1,000 users | Mapster | 657.41 µs | 107.21 µs | 160.47 µs | 742.17 KB |
+| Mapping 1,000 users | Mapperly | 687.17 µs | 72.49 µs | 108.50 µs | 859.36 KB |
+| Mapping 1,000 users | Hand-written | 764.75 µs | 21.32 µs | 31.25 µs | 742.17 KB |
+| Mapping 1,000 users | AutoMapper | 1.08 ms | 135.07 µs | 202.16 µs | 796.86 KB |
+
+</details>
+
+<details><summary>.NET 8: error, standard deviation and environment</summary>
+
+.NET 8.0.34, measured 2026-12-29. BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10248); 13th Gen Intel Core i7-1355U 1.70GHz, 1 CPU, 12 logical and 10 physical cores.
+
+| Scenario | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
+|:--|:--|--:|--:|--:|--:|
+| Mapping one user | AutoMapper | 386.3 ns | 64.3 ns | 94.2 ns | 800 B |
+| Mapping one user | Hand-written | 389.4 ns | 71.3 ns | 106.7 ns | 744 B |
+| Mapping one user | Mapperly | 415.7 ns | 59.9 ns | 87.8 ns | 864 B |
+| Mapping one user | Twinify | 649.9 ns | 98.9 ns | 148.1 ns | 808 B |
+| Mapping one user | Mapster | 713.2 ns | 40.5 ns | 60.6 ns | 744 B |
+| Mapping 1,000 users | Mapperly | 500.09 µs | 88.85 µs | 132.98 µs | 859.36 KB |
+| Mapping 1,000 users | Mapster | 578.69 µs | 59.01 µs | 88.33 µs | 742.17 KB |
+| Mapping 1,000 users | AutoMapper | 643.66 µs | 194.53 µs | 291.17 µs | 796.86 KB |
+| Mapping 1,000 users | Hand-written | 763.36 µs | 120.78 µs | 180.78 µs | 742.17 KB |
+| Mapping 1,000 users | Twinify | 1.06 ms | 219.51 µs | 328.56 µs | 804.67 KB |
 
 </details>
 
@@ -93,14 +150,16 @@ It is measured for one user, and for a loop over 1,000 users.
 - **Disclosure:** this repo is maintained by the author of [Twinify](https://github.com/stevenkamwaza/twinify). If you
   think any mapper is configured unfairly, please open an issue or a pull request.
 
-CI runs on shared GitHub machines, so small differences between mappers are noise. Compare results within one run
-rather than against numbers from elsewhere, and measure your own models before choosing a mapper on speed alone.
+The numbers above are means. Each framework's error and standard deviation are shown below its table. Shared CI
+machines and laptops are noisy, so a gap that is smaller than the error is not a real difference. Compare results
+within one run rather than against numbers from elsewhere, and measure your own models before choosing a mapper on
+speed alone.
 
 ## Run it yourself
 
 ```bash
-git clone https://github.com/StevenKamwaza/TwinifyBenchmarks.git
-cd TwinifyBenchmarks
+git clone https://github.com/StevenKamwaza/BenchmarkDotNetMappers.git
+cd BenchmarkDotNetMappers
 dotnet run -c Release -f net10.0
 ```
 

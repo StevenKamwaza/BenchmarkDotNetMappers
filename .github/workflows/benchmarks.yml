@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   benchmark:
-    if: github.repository == 'StevenKamwaza/TwinifyBenchmarks' && github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/master' && !github.event.repository.fork
     runs-on: ubuntu-latest
     timeout-minutes: 180
     env:

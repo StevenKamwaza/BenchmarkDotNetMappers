@@ -1,15 +1,21 @@
 version: 2
 updates:
   # Merging a mapper update re-runs the benchmarks, so the README always shows current versions.
+  # Dependabot's fastest schedule is daily; .github/workflows/update-dependencies.yml checks NuGet
+  # and target frameworks every 6 hours.
   - package-ecosystem: nuget
     directory: /
     schedule:
-      interval: weekly
+      interval: daily
+    labels:
+      - dependencies
     groups:
-      twinify:
-        patterns: ["Twinify*"]
+      nuget:
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directories: ["/", "/.github/actions/setup-frameworks"]
     schedule:
-      interval: monthly
+      interval: daily
+    labels:
+      - dependencies

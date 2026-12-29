@@ -2,18 +2,18 @@
   <rect width="760" height="254" rx="8" fill="#ffffff"/>
   <text x="20" y="34" font-size="17" font-weight="600" fill="#1f2328">Mapping one user on .NET 11 (lower is better)</text>
   <text x="120" y="77" text-anchor="end" fill="#1f2328">Hand-written</text>
-  <rect x="130" y="60" width="299.4" height="24" rx="3" fill="#0969da"/>
-  <text x="437.4" y="77" fill="#59636e">263.3 ns</text>
-  <text x="120" y="113" text-anchor="end" fill="#1f2328">Twinify</text>
-  <rect x="130" y="96" width="368.4" height="24" rx="3" fill="#0969da"/>
-  <text x="506.4" y="113" fill="#59636e">324.0 ns</text>
+  <rect x="130" y="60" width="354.3" height="24" rx="3" fill="#0969da"/>
+  <text x="492.3" y="77" fill="#59636e">191.0 ns</text>
+  <text x="120" y="113" text-anchor="end" fill="#1f2328">Mapperly</text>
+  <rect x="130" y="96" width="371.1" height="24" rx="3" fill="#0969da"/>
+  <text x="509.1" y="113" fill="#59636e">200.1 ns</text>
   <text x="120" y="149" text-anchor="end" fill="#1f2328">Mapster</text>
-  <rect x="130" y="132" width="375.9" height="24" rx="3" fill="#0969da"/>
-  <text x="513.9" y="149" fill="#59636e">330.6 ns</text>
+  <rect x="130" y="132" width="388.1" height="24" rx="3" fill="#0969da"/>
+  <text x="526.1" y="149" fill="#59636e">209.2 ns</text>
   <text x="120" y="185" text-anchor="end" fill="#1f2328">AutoMapper</text>
-  <rect x="130" y="168" width="431.4" height="24" rx="3" fill="#0969da"/>
-  <text x="569.4" y="185" fill="#59636e">379.4 ns</text>
-  <text x="120" y="221" text-anchor="end" fill="#1f2328">Mapperly</text>
+  <rect x="130" y="168" width="433.7" height="24" rx="3" fill="#0969da"/>
+  <text x="571.7" y="185" fill="#59636e">233.8 ns</text>
+  <text x="120" y="221" text-anchor="end" fill="#1f2328">Twinify</text>
   <rect x="130" y="204" width="540" height="24" rx="3" fill="#0969da"/>
-  <text x="678" y="221" fill="#59636e">474.9 ns</text>
+  <text x="678" y="221" fill="#59636e">291.1 ns</text>
 </svg>
