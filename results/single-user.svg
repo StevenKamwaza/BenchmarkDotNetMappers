@@ -5,22 +5,22 @@
   <text x="20" y="54" font-size="12" fill="#656d76">Mean time, fastest first. Lower is better. Grey is the hand-written baseline.</text>
   <text x="48" y="96" text-anchor="end" font-size="12" fill="#656d76">1</text>
   <text x="172" y="96" text-anchor="end" font-size="13" fill="#1f2328">Hand-written</text>
-  <rect x="184" y="78" width="277.4" height="24" rx="4" fill="#57606a"/>
-  <text x="471.4" y="95" font-size="12" fill="#59636e">169.3 ns  &#183;  1.00x</text>
+  <rect x="184" y="78" width="284.4" height="24" rx="4" fill="#57606a"/>
+  <text x="478.4" y="95" font-size="12" fill="#59636e">109.6 ns  &#183;  1.00x</text>
   <text x="48" y="134" text-anchor="end" font-size="12" fill="#656d76">2</text>
   <text x="172" y="134" text-anchor="end" font-size="13" fill="#1f2328">Mapperly</text>
-  <rect x="184" y="116" width="335" height="24" rx="4" fill="#0969da"/>
-  <text x="529" y="133" font-size="12" fill="#59636e">204.4 ns  &#183;  1.21x</text>
+  <rect x="184" y="116" width="341.5" height="24" rx="4" fill="#0969da"/>
+  <text x="535.5" y="133" font-size="12" fill="#59636e">131.6 ns  &#183;  1.20x</text>
   <text x="48" y="172" text-anchor="end" font-size="12" fill="#656d76">3</text>
   <text x="172" y="172" text-anchor="end" font-size="13" fill="#1f2328">Mapster</text>
-  <rect x="184" y="154" width="371.3" height="24" rx="4" fill="#0969da"/>
-  <text x="565.3" y="171" font-size="12" fill="#59636e">226.5 ns  &#183;  1.34x</text>
+  <rect x="184" y="154" width="364.8" height="24" rx="4" fill="#0969da"/>
+  <text x="558.8" y="171" font-size="12" fill="#59636e">140.6 ns  &#183;  1.28x</text>
   <text x="48" y="210" text-anchor="end" font-size="12" fill="#656d76">4</text>
-  <text x="172" y="210" text-anchor="end" font-size="13" fill="#1f2328">Twinify</text>
-  <rect x="184" y="192" width="427" height="24" rx="4" fill="#0969da"/>
-  <text x="621" y="209" font-size="12" fill="#59636e">260.5 ns  &#183;  1.54x</text>
+  <text x="172" y="210" text-anchor="end" font-size="13" fill="#1f2328">AutoMapper</text>
+  <rect x="184" y="192" width="416" height="24" rx="4" fill="#0969da"/>
+  <text x="610" y="209" font-size="12" fill="#59636e">160.3 ns  &#183;  1.46x</text>
   <text x="48" y="248" text-anchor="end" font-size="12" fill="#656d76">5</text>
-  <text x="172" y="248" text-anchor="end" font-size="13" fill="#1f2328">AutoMapper</text>
+  <text x="172" y="248" text-anchor="end" font-size="13" fill="#1f2328">Twinify</text>
   <rect x="184" y="230" width="448" height="24" rx="4" fill="#0969da"/>
-  <text x="642" y="247" font-size="12" fill="#59636e">273.3 ns  &#183;  1.61x</text>
+  <text x="642" y="247" font-size="12" fill="#59636e">172.7 ns  &#183;  1.58x</text>
 </svg>
