@@ -1,19 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="254" viewBox="0 0 760 254" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
-  <rect width="760" height="254" rx="8" fill="#ffffff"/>
-  <text x="20" y="34" font-size="17" font-weight="600" fill="#1f2328">Mapping one user on .NET 11 (lower is better)</text>
-  <text x="120" y="77" text-anchor="end" fill="#1f2328">Hand-written</text>
-  <rect x="130" y="60" width="334.4" height="24" rx="3" fill="#0969da"/>
-  <text x="472.4" y="77" fill="#59636e">169.3 ns</text>
-  <text x="120" y="113" text-anchor="end" fill="#1f2328">Mapperly</text>
-  <rect x="130" y="96" width="403.9" height="24" rx="3" fill="#0969da"/>
-  <text x="541.9" y="113" fill="#59636e">204.4 ns</text>
-  <text x="120" y="149" text-anchor="end" fill="#1f2328">Mapster</text>
-  <rect x="130" y="132" width="447.5" height="24" rx="3" fill="#0969da"/>
-  <text x="585.5" y="149" fill="#59636e">226.5 ns</text>
-  <text x="120" y="185" text-anchor="end" fill="#1f2328">Twinify</text>
-  <rect x="130" y="168" width="514.7" height="24" rx="3" fill="#0969da"/>
-  <text x="652.7" y="185" fill="#59636e">260.5 ns</text>
-  <text x="120" y="221" text-anchor="end" fill="#1f2328">AutoMapper</text>
-  <rect x="130" y="204" width="540" height="24" rx="3" fill="#0969da"/>
-  <text x="678" y="221" fill="#59636e">273.3 ns</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="286" viewBox="0 0 800 286" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="800" height="286" rx="10" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="799" height="285" rx="10" fill="none" stroke="#d0d7de"/>
+  <text x="20" y="32" font-size="18" font-weight="650" fill="#1f2328">Mapping one user on .NET 11</text>
+  <text x="20" y="54" font-size="12" fill="#656d76">Mean time, fastest first. Lower is better. Grey is the hand-written baseline.</text>
+  <text x="48" y="96" text-anchor="end" font-size="12" fill="#656d76">1</text>
+  <text x="172" y="96" text-anchor="end" font-size="13" fill="#1f2328">Hand-written</text>
+  <rect x="184" y="78" width="277.4" height="24" rx="4" fill="#57606a"/>
+  <text x="471.4" y="95" font-size="12" fill="#59636e">169.3 ns  &#183;  1.00x</text>
+  <text x="48" y="134" text-anchor="end" font-size="12" fill="#656d76">2</text>
+  <text x="172" y="134" text-anchor="end" font-size="13" fill="#1f2328">Mapperly</text>
+  <rect x="184" y="116" width="335" height="24" rx="4" fill="#0969da"/>
+  <text x="529" y="133" font-size="12" fill="#59636e">204.4 ns  &#183;  1.21x</text>
+  <text x="48" y="172" text-anchor="end" font-size="12" fill="#656d76">3</text>
+  <text x="172" y="172" text-anchor="end" font-size="13" fill="#1f2328">Mapster</text>
+  <rect x="184" y="154" width="371.3" height="24" rx="4" fill="#0969da"/>
+  <text x="565.3" y="171" font-size="12" fill="#59636e">226.5 ns  &#183;  1.34x</text>
+  <text x="48" y="210" text-anchor="end" font-size="12" fill="#656d76">4</text>
+  <text x="172" y="210" text-anchor="end" font-size="13" fill="#1f2328">Twinify</text>
+  <rect x="184" y="192" width="427" height="24" rx="4" fill="#0969da"/>
+  <text x="621" y="209" font-size="12" fill="#59636e">260.5 ns  &#183;  1.54x</text>
+  <text x="48" y="248" text-anchor="end" font-size="12" fill="#656d76">5</text>
+  <text x="172" y="248" text-anchor="end" font-size="13" fill="#1f2328">AutoMapper</text>
+  <rect x="184" y="230" width="448" height="24" rx="4" fill="#0969da"/>
+  <text x="642" y="247" font-size="12" fill="#59636e">273.3 ns  &#183;  1.61x</text>
 </svg>
