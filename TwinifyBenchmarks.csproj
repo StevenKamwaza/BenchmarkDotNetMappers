@@ -2,24 +2,42 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+
+    <!-- CI overrides this through an environment variable of the same name, using every GA release from
+         .NET 8 upwards. Set it yourself if you don't have all of these SDKs/runtimes installed:
+           PowerShell:  $env:BenchmarkFrameworks = "net10.0"
+           bash:        export BenchmarkFrameworks=net10.0 -->
+    <BenchmarkFrameworks Condition="'$(BenchmarkFrameworks)' == ''">net8.0;net9.0;net10.0;net11.0</BenchmarkFrameworks>
+    <TargetFrameworks>$(BenchmarkFrameworks)</TargetFrameworks>
+
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
 
-    <!-- BenchmarkDotNet needs an optimized, Release-mode build to produce meaningful numbers - it
-         will refuse to run (or warn loudly) if launched from a Debug build. -->
+    <!-- .NET 8 and 9 are out of support but are measured on purpose. -->
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+
+    <!-- BenchmarkDotNet needs an optimized, Release-mode build to produce meaningful numbers. -->
     <Optimize>true</Optimize>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.1" />
-    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="BenchmarkDotNet" Version="0.15.8" />
+  </ItemGroup>
 
-    <!-- Published packages only: AutoMapper 16.2.0 vs Twinify 1.1.0. Twinify.Abstractions is
-         pulled in by Twinify; AutoMapper 16 requires an ILoggerFactory at configuration time. -->
-    <PackageReference Include="AutoMapper" Version="16.2.0" />
-    <PackageReference Include="Twinify" Version="1.1.0" />
+  <!-- The mappers under test. Published packages only; Dependabot keeps them current. -->
+  <ItemGroup>
+    <!-- AutoMapper 15+ is dual-licensed (RPL-1.5 or commercial). 14.0.0 was the last MIT release. -->
+    <PackageReference Include="AutoMapper" Version="17.0.0" />
+    <PackageReference Include="Mapster" Version="10.0.16" />
+    <PackageReference Include="Riok.Mapperly" Version="4.3.1" />
+    <PackageReference Include="Twinify" Version="1.3.1" />
+    <PackageReference Include="Twinify.Abstractions" Version="1.3.1" />
+  </ItemGroup>
+
+  <!-- Bakes package versions into the assembly so results record exactly what was measured. -->
+  <ItemGroup>
+    <AssemblyMetadata Include="@(PackageReference->'Package:%(Identity)')" Value="%(Version)" />
   </ItemGroup>
 
 </Project>

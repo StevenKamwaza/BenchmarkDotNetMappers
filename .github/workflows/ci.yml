@@ -1,0 +1,37 @@
+name: CI
+
+# Checks that every mapper is correct on every framework, and that the benchmarks start.
+# It does not measure anything; see benchmarks.yml for that.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-frameworks
+
+      - name: Build
+        run: dotnet build TwinifyBenchmarks.csproj -c Release
+
+      - name: Verify mapper output on every framework
+        run: |
+          IFS=';' read -ra frameworks <<< "$BenchmarkFrameworks"
+          for framework in "${frameworks[@]}"; do
+            echo "== $framework"
+            dotnet run -c Release -f "$framework" --no-build -- verify
+          done
+
+      - name: Smoke-test the benchmarks
+        run: dotnet run -c Release -f "$LATEST_FRAMEWORK" --no-build -- --job Dry

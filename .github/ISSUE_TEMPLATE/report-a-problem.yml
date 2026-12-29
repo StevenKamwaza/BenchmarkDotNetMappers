@@ -1,0 +1,14 @@
+name: Report a problem or unfair setup
+description: Something is broken, misleading, or not how a mapper should be configured
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What should it be instead?
+      description: A link to the mapper's own documentation helps.

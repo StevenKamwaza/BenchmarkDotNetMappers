@@ -1,0 +1,98 @@
+{
+  "Framework": "net11.0",
+  "Runtime": ".NET 11.0.0",
+  "Environment": "BenchmarkDotNet v0.15.8, Windows 11 (10.0.26300.10248); 13th Gen Intel Core i7-1355U 1.70GHz, 1 CPU, 12 logical and 10 physical cores",
+  "Date": "2026-12-29",
+  "Packages": {
+    "AutoMapper": "17.0.0",
+    "BenchmarkDotNet": "0.15.8",
+    "Mapster": "10.0.16",
+    "Riok.Mapperly": "4.3.1",
+    "Twinify": "1.3.1",
+    "Twinify.Abstractions": "1.3.1"
+  },
+  "Measurements": [
+    {
+      "Scenario": "SingleUser",
+      "Mapper": "AutoMapper",
+      "MeanNs": 379.405,
+      "ErrorNs": 484.618,
+      "StdDevNs": 26.564,
+      "AllocatedBytes": 800
+    },
+    {
+      "Scenario": "ThousandUsers",
+      "Mapper": "AutoMapper",
+      "MeanNs": 520024.984,
+      "ErrorNs": 1863578.835,
+      "StdDevNs": 102149.045,
+      "AllocatedBytes": 815984
+    },
+    {
+      "Scenario": "SingleUser",
+      "Mapper": "Hand-written",
+      "MeanNs": 263.304,
+      "ErrorNs": 738.204,
+      "StdDevNs": 40.463,
+      "AllocatedBytes": 744
+    },
+    {
+      "Scenario": "ThousandUsers",
+      "Mapper": "Hand-written",
+      "MeanNs": 328747.583,
+      "ErrorNs": 273544.186,
+      "StdDevNs": 14993.88,
+      "AllocatedBytes": 759984
+    },
+    {
+      "Scenario": "SingleUser",
+      "Mapper": "Mapperly",
+      "MeanNs": 474.916,
+      "ErrorNs": 772.769,
+      "StdDevNs": 42.358,
+      "AllocatedBytes": 864
+    },
+    {
+      "Scenario": "ThousandUsers",
+      "Mapper": "Mapperly",
+      "MeanNs": 467869.287,
+      "ErrorNs": 958471.363,
+      "StdDevNs": 52537.05,
+      "AllocatedBytes": 879984
+    },
+    {
+      "Scenario": "SingleUser",
+      "Mapper": "Mapster",
+      "MeanNs": 330.589,
+      "ErrorNs": 364.366,
+      "StdDevNs": 19.972,
+      "AllocatedBytes": 744
+    },
+    {
+      "Scenario": "ThousandUsers",
+      "Mapper": "Mapster",
+      "MeanNs": 466785.856,
+      "ErrorNs": 2231196.86,
+      "StdDevNs": 122299.429,
+      "AllocatedBytes": 759984
+    },
+    {
+      "Scenario": "SingleUser",
+      "Mapper": "Twinify",
+      "MeanNs": 324.015,
+      "ErrorNs": 530.721,
+      "StdDevNs": 29.091,
+      "AllocatedBytes": 808
+    },
+    {
+      "Scenario": "ThousandUsers",
+      "Mapper": "Twinify",
+      "MeanNs": 475172.811,
+      "ErrorNs": 447320.223,
+      "StdDevNs": 24519.131,
+      "AllocatedBytes": 823984
+    }
+  ],
+  "Version": "11.0",
+  "DisplayName": ".NET 11"
+}

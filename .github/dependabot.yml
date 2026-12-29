@@ -1,0 +1,15 @@
+version: 2
+updates:
+  # Merging a mapper update re-runs the benchmarks, so the README always shows current versions.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      twinify:
+        patterns: ["Twinify*"]
+
+  - package-ecosystem: github-actions
+    directories: ["/", "/.github/actions/setup-frameworks"]
+    schedule:
+      interval: monthly

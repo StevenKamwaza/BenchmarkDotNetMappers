@@ -1,0 +1,23 @@
+name: Suggest a mapper
+description: Ask for a mapping library to be added to the benchmarks
+title: "Add mapper: "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: NuGet package
+      placeholder: https://www.nuget.org/packages/...
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything we should know?
+      description: For example, the recommended configuration, or .NET versions it doesn't support.
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to add it myself

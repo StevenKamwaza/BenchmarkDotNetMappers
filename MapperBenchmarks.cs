@@ -1,95 +1,47 @@
-using AutoMapper;
 using BenchmarkDotNet.Attributes;
-using Microsoft.Extensions.Logging;
-using Twinify;
+using TwinifyBenchmarks.Mappers;
 using TwinifyBenchmarks.Models;
-using TwinifyBenchmarks.Profiles;
-using TwinifyMapper = Twinify.Mapper;
 
 namespace TwinifyBenchmarks;
 
 /// <summary>
-/// Compares published Twinify 1.1.0 against published AutoMapper 16.2.0 across two shapes:
-/// a single User -&gt; UserDto map (nested Address plus a collection of Orders), and a bulk run of
-/// 1,000 of the same. [MemoryDiagnoser] reports allocations alongside timing, since allocation
-/// count matters as much as raw speed under real load (GC pressure).
+/// Runs every mapper in <see cref="MapperRegistry"/> through the same scenarios: a single
+/// User -&gt; UserDto map (flattened Address, computed members, nested collections), and 1,000 of them.
 /// </summary>
 [MemoryDiagnoser]
-[RankColumn]
 public class MapperBenchmarks
 {
     private const int BulkSize = 1_000;
 
-    private Twinify.IMapper _twinifyMapper = null!;
-    private AutoMapper.IMapper _autoMapper = null!;
+    private IMapperContender _mapper = null!;
+    private User _user = null!;
+    private List<User> _users = null!;
 
-    private User _singleUser = null!;
-    private List<User> _bulkUsers = null!;
+    public static IEnumerable<string> MapperNames => MapperRegistry.Names;
+
+    [ParamsSource(nameof(MapperNames))]
+    public string Mapper { get; set; } = "";
 
     [GlobalSetup]
     public void Setup()
     {
-        _twinifyMapper = new TwinifyMapper([new TwinifyUserProfile()]);
-
-        using var loggerFactory = LoggerFactory.Create(_ => { });
-
-        var autoMapperConfig = new MapperConfiguration(
-            cfg => cfg.AddProfile<AutoMapperUserProfile>(),
-            loggerFactory);
-
-        _autoMapper = autoMapperConfig.CreateMapper();
-
-        _singleUser = BuildUser(1);
-        _bulkUsers = Enumerable.Range(1, BulkSize)
-            .Select(BuildUser)
-            .ToList();
+        _mapper = MapperRegistry.Create(Mapper);
+        _user = TestData.BuildUser(1);
+        _users = TestData.BuildUsers(BulkSize);
     }
 
-    private static User BuildUser(int seed) => new()
+    [Benchmark]
+    public UserDto SingleUser() => _mapper.Map(_user);
+
+    [Benchmark]
+    public List<UserDto> ThousandUsers()
     {
-        Id = seed,
-        FirstName = $"Ada{seed}",
-        LastName = "Lovelace",
-        Email = $"ada{seed}@example.com",
-        Password = "super-secret",
-        Address = new Address { Street = "1 Analytical Engine Way", City = "London", ZipCode = "SW1A 1AA" },
-        Orders = new List<Order>
+        var result = new List<UserDto>(_users.Count);
+        foreach (var user in _users)
         {
-            new()
-            {
-                Id = seed * 10 + 1,
-                OrderDate = DateTime.UtcNow,
-                Items = new List<OrderItem>
-                {
-                    new() { ProductName = "Punch Card", Price = 3.50m, Quantity = 4 },
-                    new() { ProductName = "Difference Engine Manual", Price = 12.00m, Quantity = 1 },
-                },
-            },
-            new()
-            {
-                Id = seed * 10 + 2,
-                OrderDate = DateTime.UtcNow,
-                Items = new List<OrderItem>
-                {
-                    new() { ProductName = "Slide Rule", Price = 8.25m, Quantity = 2 },
-                },
-            },
-        },
-    };
+            result.Add(_mapper.Map(user));
+        }
 
-    // ---- Single object, with nested Address + a collection of Orders ------
-
-    [Benchmark(Baseline = true, Description = "Twinify - single User (nested + collection)")]
-    public UserDto Twinify_Single() => _twinifyMapper.Map<UserDto>(_singleUser);
-
-    [Benchmark(Description = "AutoMapper - single User (nested + collection)")]
-    public UserDto AutoMapper_Single() => _autoMapper.Map<UserDto>(_singleUser);
-
-    // ---- Bulk: 1,000 users, same shape -------------------------------------
-
-    [Benchmark(Description = "Twinify - 1,000 Users")]
-    public List<UserDto> Twinify_Bulk() => _bulkUsers.Select(u => _twinifyMapper.Map<UserDto>(u)).ToList();
-
-    [Benchmark(Description = "AutoMapper - 1,000 Users")]
-    public List<UserDto> AutoMapper_Bulk() => _bulkUsers.Select(u => _autoMapper.Map<UserDto>(u)).ToList();
+        return result;
+    }
 }

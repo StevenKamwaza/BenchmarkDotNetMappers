@@ -1,0 +1,64 @@
+name: Benchmarks
+
+# Runs the full benchmarks and commits the results to README.md and results/.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 1 * *" # monthly, to pick up new .NET releases and patches
+  push:
+    branches: [master]
+    paths:
+      - "**.cs"
+      - "**.csproj"
+      - ".github/workflows/benchmarks.yml"
+      - ".github/actions/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: benchmarks
+  cancel-in-progress: true
+
+jobs:
+  benchmark:
+    if: github.repository == 'StevenKamwaza/TwinifyBenchmarks' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup-frameworks
+
+      # One job on purpose: a matrix would put each framework on a different machine, and the
+      # columns in the README would no longer be comparable.
+      - name: Run benchmarks on every framework
+        run: |
+          IFS=';' read -ra frameworks <<< "$BenchmarkFrameworks"
+          for framework in "${frameworks[@]}"; do
+            echo "::group::$framework"
+            dotnet run -c Release -f "$framework" -- --save
+            echo "::endgroup::"
+          done
+
+      - name: Update README
+        run: dotnet run -c Release -f "$LATEST_FRAMEWORK" -- report
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: benchmark-logs
+          path: BenchmarkResults/
+
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md results
+          git diff --cached --quiet && exit 0
+          git commit -m "Update benchmark results"
+          git pull --rebase origin master
+          git push origin HEAD:master
