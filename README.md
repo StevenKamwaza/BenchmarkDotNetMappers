@@ -1,7 +1,6 @@
 # .NET Object Mapper Benchmarks
 
 [![Visitors](https://visitor-badge.laobi.icu/badge?page_id=StevenKamwaza.BenchmarkDotNetMappers&left_text=Visitors&left_color=%23555555&right_color=%230969da&format=true)](https://github.com/StevenKamwaza/BenchmarkDotNetMappers)
-
 [![Benchmarks](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/benchmarks.yml/badge.svg)](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/benchmarks.yml)
 [![CI](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/ci.yml/badge.svg)](https://github.com/StevenKamwaza/BenchmarkDotNetMappers/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
