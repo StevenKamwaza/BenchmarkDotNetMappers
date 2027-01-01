@@ -24,16 +24,16 @@ Every mapper is checked against the hand-written output before a run starts. Git
 ## Results
 
 <!-- BENCHMARKS:START -->
-_Last measured 2026-12-31. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); Intel Xeon 6975P-C 3.47GHz, 1 CPU, 4 logical and 2 physical cores._
+_Last measured 2027-01-01. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); AMD EPYC 9V45 3.45GHz, 1 CPU, 4 logical and 2 physical cores._
 
-On .NET 11, Twinify leads mapping one user at 173.9 ns (1.01x hand-written), and Twinify leads mapping 1,000 users at 179.94 µs (0.99x hand-written). Hand-written C# is the baseline for every ratio.
+On .NET 11, Twinify leads mapping one user at 143.1 ns (1.05x hand-written), and Twinify leads mapping 1,000 users at 156.65 µs (0.99x hand-written). Hand-written C# is the baseline for every ratio.
 
 ### At a glance
 
 | Scenario | Fastest library | Mean | vs hand-written | Allocated |
 |:--|:--|--:|--:|--:|
-| Mapping one user | Twinify | 173.9 ns | 1.01x | 744 B |
-| Mapping 1,000 users | Twinify | 179.94 µs | 0.99x | 742.17 KB |
+| Mapping one user | Twinify | 143.1 ns | 1.05x | 744 B |
+| Mapping 1,000 users | Twinify | 156.65 µs | 0.99x | 742.17 KB |
 
 ![Mapping one user on .NET 11](results/single-user.svg)
 
@@ -43,21 +43,21 @@ On .NET 11, Twinify leads mapping one user at 173.9 ns (1.01x hand-written), and
 
 | Rank | Mapper | .NET 11 | .NET 10 | .NET 9 | .NET 8 | vs hand-written | Allocated |
 |--:|:--|--:|--:|--:|--:|--:|--:|
-| 1 | Hand-written | 172.3 ns | 158.3 ns | 206.4 ns | 193.3 ns | 1.00x | 744 B |
-| 2 | Twinify | 173.9 ns | 182.3 ns | 207.4 ns | 222.7 ns | 1.01x | 744 B |
-| 3 | Mapperly | 202.2 ns | 210.9 ns | 234.2 ns | 240.3 ns | 1.17x | 864 B |
-| 4 | Mapster | 215.7 ns | 227.2 ns | 248.5 ns | 278.0 ns | 1.25x | 744 B |
-| 5 | AutoMapper | 238.6 ns | 254.1 ns | 313.4 ns | 342.3 ns | 1.38x | 800 B |
+| 1 | Hand-written | 136.6 ns | 113.2 ns | 152.9 ns | 165.2 ns | 1.00x | 744 B |
+| 2 | Twinify | 143.1 ns | 153.5 ns | 161.6 ns | 158.3 ns | 1.05x | 744 B |
+| 3 | Mapperly | 164.8 ns | 162.3 ns | 177.0 ns | 194.8 ns | 1.21x | 864 B |
+| 4 | Mapster | 179.7 ns | 167.6 ns | 203.5 ns | 213.2 ns | 1.32x | 744 B |
+| 5 | AutoMapper | 225.1 ns | 201.9 ns | 244.8 ns | 235.1 ns | 1.65x | 800 B |
 
 ### Mapping 1,000 users
 
 | Rank | Mapper | .NET 11 | .NET 10 | .NET 9 | .NET 8 | vs hand-written | Allocated |
 |--:|:--|--:|--:|--:|--:|--:|--:|
-| 1 | Twinify | 179.94 µs | 197.80 µs | 232.16 µs | 216.25 µs | 0.99x | 742.17 KB |
-| 2 | Hand-written | 181.95 µs | 171.28 µs | 217.74 µs | 206.89 µs | 1.00x | 742.17 KB |
-| 3 | Mapperly | 216.34 µs | 224.25 µs | 232.75 µs | 260.39 µs | 1.19x | 859.36 KB |
-| 4 | Mapster | 221.89 µs | 226.00 µs | 248.29 µs | 282.89 µs | 1.22x | 742.17 KB |
-| 5 | AutoMapper | 248.66 µs | 267.85 µs | 298.34 µs | 319.43 µs | 1.37x | 796.86 KB |
+| 1 | Twinify | 156.65 µs | 170.17 µs | 180.03 µs | 183.89 µs | 0.99x | 742.17 KB |
+| 2 | Hand-written | 157.75 µs | 144.35 µs | 181.72 µs | 178.72 µs | 1.00x | 742.17 KB |
+| 3 | Mapperly | 194.83 µs | 189.73 µs | 210.35 µs | 230.23 µs | 1.24x | 859.36 KB |
+| 4 | Mapster | 203.45 µs | 201.69 µs | 223.43 µs | 234.24 µs | 1.29x | 742.17 KB |
+| 5 | AutoMapper | 229.43 µs | 232.69 µs | 266.84 µs | 278.68 µs | 1.45x | 796.86 KB |
 
 Times are means. Columns start with the latest framework. Rank, "vs hand-written" and "Allocated" follow mean time on .NET 11, fastest first. Equal means keep a stable name order.
 
@@ -75,77 +75,77 @@ Times are means. Columns start with the latest framework. Rank, "vs hand-written
 
 <details><summary>.NET 11: error, standard deviation and environment</summary>
 
-.NET 11.0.1, measured 2026-12-31. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); Intel Xeon 6975P-C 3.47GHz, 1 CPU, 4 logical and 2 physical cores.
+.NET 11.0.1, measured 2027-01-01. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); AMD EPYC 9V45 3.45GHz, 1 CPU, 4 logical and 2 physical cores.
 
 | Scenario | Rank | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
 |:--|--:|:--|--:|--:|--:|--:|
-| Mapping one user | 1 | Hand-written | 172.3 ns | 2.1 ns | 2.0 ns | 744 B |
-| Mapping one user | 2 | Twinify | 173.9 ns | 2.2 ns | 2.0 ns | 744 B |
-| Mapping one user | 3 | Mapperly | 202.2 ns | 2.7 ns | 2.5 ns | 864 B |
-| Mapping one user | 4 | Mapster | 215.7 ns | 3.8 ns | 3.5 ns | 744 B |
-| Mapping one user | 5 | AutoMapper | 238.6 ns | 3.1 ns | 2.9 ns | 800 B |
-| Mapping 1,000 users | 1 | Twinify | 179.94 µs | 3.15 µs | 2.95 µs | 742.17 KB |
-| Mapping 1,000 users | 2 | Hand-written | 181.95 µs | 1.54 µs | 1.44 µs | 742.17 KB |
-| Mapping 1,000 users | 3 | Mapperly | 216.34 µs | 2.72 µs | 2.55 µs | 859.36 KB |
-| Mapping 1,000 users | 4 | Mapster | 221.89 µs | 3.70 µs | 3.46 µs | 742.17 KB |
-| Mapping 1,000 users | 5 | AutoMapper | 248.66 µs | 2.62 µs | 2.05 µs | 796.86 KB |
+| Mapping one user | 1 | Hand-written | 136.6 ns | 2.3 ns | 2.0 ns | 744 B |
+| Mapping one user | 2 | Twinify | 143.1 ns | 2.8 ns | 2.9 ns | 744 B |
+| Mapping one user | 3 | Mapperly | 164.8 ns | 3.8 ns | 5.7 ns | 864 B |
+| Mapping one user | 4 | Mapster | 179.7 ns | 3.6 ns | 4.6 ns | 744 B |
+| Mapping one user | 5 | AutoMapper | 225.1 ns | 2.7 ns | 2.5 ns | 800 B |
+| Mapping 1,000 users | 1 | Twinify | 156.65 µs | 3.01 µs | 3.09 µs | 742.17 KB |
+| Mapping 1,000 users | 2 | Hand-written | 157.75 µs | 4.89 µs | 7.33 µs | 742.17 KB |
+| Mapping 1,000 users | 3 | Mapperly | 194.83 µs | 3.63 µs | 3.57 µs | 859.36 KB |
+| Mapping 1,000 users | 4 | Mapster | 203.45 µs | 3.93 µs | 4.53 µs | 742.17 KB |
+| Mapping 1,000 users | 5 | AutoMapper | 229.43 µs | 4.27 µs | 3.99 µs | 796.86 KB |
 
 </details>
 
 <details><summary>.NET 10: error, standard deviation and environment</summary>
 
-.NET 10.0.16, measured 2026-12-31. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); Intel Xeon 6975P-C 3.24GHz, 1 CPU, 4 logical and 2 physical cores.
+.NET 10.0.16, measured 2027-01-01. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); AMD EPYC 9V45 3.58GHz, 1 CPU, 4 logical and 2 physical cores.
 
 | Scenario | Rank | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
 |:--|--:|:--|--:|--:|--:|--:|
-| Mapping one user | 1 | Hand-written | 158.3 ns | 1.7 ns | 1.5 ns | 664 B |
-| Mapping one user | 2 | Twinify | 182.3 ns | 2.9 ns | 2.7 ns | 744 B |
-| Mapping one user | 3 | Mapperly | 210.9 ns | 0.9 ns | 0.8 ns | 864 B |
-| Mapping one user | 4 | Mapster | 227.2 ns | 1.2 ns | 1.1 ns | 744 B |
-| Mapping one user | 5 | AutoMapper | 254.1 ns | 0.9 ns | 0.8 ns | 800 B |
-| Mapping 1,000 users | 1 | Hand-written | 171.28 µs | 1.35 µs | 1.26 µs | 664.05 KB |
-| Mapping 1,000 users | 2 | Twinify | 197.80 µs | 1.21 µs | 1.13 µs | 742.17 KB |
-| Mapping 1,000 users | 3 | Mapperly | 224.25 µs | 858.2 ns | 802.7 ns | 859.36 KB |
-| Mapping 1,000 users | 4 | Mapster | 226.00 µs | 1.21 µs | 1.13 µs | 742.17 KB |
-| Mapping 1,000 users | 5 | AutoMapper | 267.85 µs | 1.22 µs | 1.08 µs | 796.86 KB |
+| Mapping one user | 1 | Hand-written | 113.2 ns | 1.4 ns | 1.3 ns | 664 B |
+| Mapping one user | 2 | Twinify | 153.5 ns | 3.0 ns | 2.9 ns | 744 B |
+| Mapping one user | 3 | Mapperly | 162.3 ns | 1.4 ns | 1.4 ns | 864 B |
+| Mapping one user | 4 | Mapster | 167.6 ns | 2.4 ns | 2.2 ns | 744 B |
+| Mapping one user | 5 | AutoMapper | 201.9 ns | 3.8 ns | 3.7 ns | 800 B |
+| Mapping 1,000 users | 1 | Hand-written | 144.35 µs | 3.67 µs | 5.50 µs | 664.05 KB |
+| Mapping 1,000 users | 2 | Twinify | 170.17 µs | 4.34 µs | 6.49 µs | 742.17 KB |
+| Mapping 1,000 users | 3 | Mapperly | 189.73 µs | 3.19 µs | 2.98 µs | 859.36 KB |
+| Mapping 1,000 users | 4 | Mapster | 201.69 µs | 3.16 µs | 2.96 µs | 742.17 KB |
+| Mapping 1,000 users | 5 | AutoMapper | 232.69 µs | 4.38 µs | 4.10 µs | 796.86 KB |
 
 </details>
 
 <details><summary>.NET 9: error, standard deviation and environment</summary>
 
-.NET 9.0.23, measured 2026-12-31. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); Intel Xeon 6975P-C 2.86GHz, 1 CPU, 4 logical and 2 physical cores.
+.NET 9.0.23, measured 2027-01-01. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); AMD EPYC 9V45 3.63GHz, 1 CPU, 4 logical and 2 physical cores.
 
 | Scenario | Rank | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
 |:--|--:|:--|--:|--:|--:|--:|
-| Mapping one user | 1 | Hand-written | 206.4 ns | 4.2 ns | 4.5 ns | 744 B |
-| Mapping one user | 2 | Twinify | 207.4 ns | 4.1 ns | 5.9 ns | 744 B |
-| Mapping one user | 3 | Mapperly | 234.2 ns | 4.5 ns | 5.2 ns | 864 B |
-| Mapping one user | 4 | Mapster | 248.5 ns | 4.7 ns | 4.4 ns | 744 B |
-| Mapping one user | 5 | AutoMapper | 313.4 ns | 6.8 ns | 10.2 ns | 800 B |
-| Mapping 1,000 users | 1 | Hand-written | 217.74 µs | 4.24 µs | 5.21 µs | 742.17 KB |
-| Mapping 1,000 users | 2 | Twinify | 232.16 µs | 3.77 µs | 3.53 µs | 742.17 KB |
-| Mapping 1,000 users | 3 | Mapperly | 232.75 µs | 6.25 µs | 9.36 µs | 859.36 KB |
-| Mapping 1,000 users | 4 | Mapster | 248.29 µs | 4.88 µs | 5.62 µs | 742.17 KB |
-| Mapping 1,000 users | 5 | AutoMapper | 298.34 µs | 5.73 µs | 5.88 µs | 796.86 KB |
+| Mapping one user | 1 | Hand-written | 152.9 ns | 2.5 ns | 2.3 ns | 744 B |
+| Mapping one user | 2 | Twinify | 161.6 ns | 2.7 ns | 2.5 ns | 744 B |
+| Mapping one user | 3 | Mapperly | 177.0 ns | 2.3 ns | 2.2 ns | 864 B |
+| Mapping one user | 4 | Mapster | 203.5 ns | 4.0 ns | 3.9 ns | 744 B |
+| Mapping one user | 5 | AutoMapper | 244.8 ns | 2.5 ns | 2.2 ns | 800 B |
+| Mapping 1,000 users | 1 | Twinify | 180.03 µs | 3.59 µs | 4.67 µs | 742.17 KB |
+| Mapping 1,000 users | 2 | Hand-written | 181.72 µs | 1.67 µs | 1.56 µs | 742.17 KB |
+| Mapping 1,000 users | 3 | Mapperly | 210.35 µs | 2.85 µs | 2.67 µs | 859.36 KB |
+| Mapping 1,000 users | 4 | Mapster | 223.43 µs | 4.36 µs | 3.86 µs | 742.17 KB |
+| Mapping 1,000 users | 5 | AutoMapper | 266.84 µs | 5.32 µs | 5.23 µs | 796.86 KB |
 
 </details>
 
 <details><summary>.NET 8: error, standard deviation and environment</summary>
 
-.NET 8.0.34, measured 2026-12-31. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); Intel Xeon 6975P-C 3.22GHz, 1 CPU, 4 logical and 2 physical cores.
+.NET 8.0.34, measured 2027-01-01. BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); AMD EPYC 9V45 3.55GHz, 1 CPU, 4 logical and 2 physical cores.
 
 | Scenario | Rank | Mapper | Mean | Error (99.9% CI) | StdDev | Allocated |
 |:--|--:|:--|--:|--:|--:|--:|
-| Mapping one user | 1 | Hand-written | 193.3 ns | 4.0 ns | 5.9 ns | 744 B |
-| Mapping one user | 2 | Twinify | 222.7 ns | 1.8 ns | 1.7 ns | 744 B |
-| Mapping one user | 3 | Mapperly | 240.3 ns | 4.8 ns | 6.3 ns | 864 B |
-| Mapping one user | 4 | Mapster | 278.0 ns | 2.4 ns | 2.3 ns | 744 B |
-| Mapping one user | 5 | AutoMapper | 342.3 ns | 11.1 ns | 16.6 ns | 800 B |
-| Mapping 1,000 users | 1 | Hand-written | 206.89 µs | 4.01 µs | 4.92 µs | 742.17 KB |
-| Mapping 1,000 users | 2 | Twinify | 216.25 µs | 4.20 µs | 4.32 µs | 742.17 KB |
-| Mapping 1,000 users | 3 | Mapperly | 260.39 µs | 3.82 µs | 3.57 µs | 859.36 KB |
-| Mapping 1,000 users | 4 | Mapster | 282.89 µs | 2.14 µs | 1.90 µs | 742.17 KB |
-| Mapping 1,000 users | 5 | AutoMapper | 319.43 µs | 16.32 µs | 24.42 µs | 796.86 KB |
+| Mapping one user | 1 | Twinify | 158.3 ns | 2.6 ns | 2.2 ns | 744 B |
+| Mapping one user | 2 | Hand-written | 165.2 ns | 2.0 ns | 1.9 ns | 744 B |
+| Mapping one user | 3 | Mapperly | 194.8 ns | 3.6 ns | 3.6 ns | 864 B |
+| Mapping one user | 4 | Mapster | 213.2 ns | 2.9 ns | 2.7 ns | 744 B |
+| Mapping one user | 5 | AutoMapper | 235.1 ns | 4.7 ns | 6.8 ns | 800 B |
+| Mapping 1,000 users | 1 | Hand-written | 178.72 µs | 3.54 µs | 4.08 µs | 742.17 KB |
+| Mapping 1,000 users | 2 | Twinify | 183.89 µs | 2.40 µs | 2.24 µs | 742.17 KB |
+| Mapping 1,000 users | 3 | Mapperly | 230.23 µs | 4.59 µs | 6.28 µs | 859.36 KB |
+| Mapping 1,000 users | 4 | Mapster | 234.24 µs | 2.64 µs | 2.47 µs | 742.17 KB |
+| Mapping 1,000 users | 5 | AutoMapper | 278.68 µs | 2.36 µs | 2.09 µs | 796.86 KB |
 
 </details>
 

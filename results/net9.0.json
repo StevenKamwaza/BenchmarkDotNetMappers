@@ -1,8 +1,8 @@
 {
   "Framework": "net9.0",
   "Runtime": ".NET 9.0.23",
-  "Environment": "BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); Intel Xeon 6975P-C 2.86GHz, 1 CPU, 4 logical and 2 physical cores",
-  "Date": "2026-12-31",
+  "Environment": "BenchmarkDotNet v0.15.8, Linux Ubuntu 26.04.1 LTS (Resolute Raccoon); AMD EPYC 9V45 3.63GHz, 1 CPU, 4 logical and 2 physical cores",
+  "Date": "2027-01-01",
   "Packages": {
     "AutoMapper": "17.0.0",
     "BenchmarkDotNet": "0.15.8",
@@ -15,81 +15,81 @@
     {
       "Scenario": "SingleUser",
       "Mapper": "AutoMapper",
-      "MeanNs": 313.383,
-      "ErrorNs": 6.791,
-      "StdDevNs": 10.165,
+      "MeanNs": 244.779,
+      "ErrorNs": 2.494,
+      "StdDevNs": 2.211,
       "AllocatedBytes": 800
     },
     {
       "Scenario": "ThousandUsers",
       "Mapper": "AutoMapper",
-      "MeanNs": 298340.435,
-      "ErrorNs": 5728.455,
-      "StdDevNs": 5882.702,
+      "MeanNs": 266842.429,
+      "ErrorNs": 5324.923,
+      "StdDevNs": 5229.786,
       "AllocatedBytes": 815984
     },
     {
       "Scenario": "SingleUser",
       "Mapper": "Hand-written",
-      "MeanNs": 206.353,
-      "ErrorNs": 4.171,
-      "StdDevNs": 4.463,
+      "MeanNs": 152.939,
+      "ErrorNs": 2.545,
+      "StdDevNs": 2.256,
       "AllocatedBytes": 744
     },
     {
       "Scenario": "ThousandUsers",
       "Mapper": "Hand-written",
-      "MeanNs": 217735.359,
-      "ErrorNs": 4242.794,
-      "StdDevNs": 5210.533,
+      "MeanNs": 181723.59,
+      "ErrorNs": 1666.031,
+      "StdDevNs": 1558.407,
       "AllocatedBytes": 759984
     },
     {
       "Scenario": "SingleUser",
       "Mapper": "Mapperly",
-      "MeanNs": 234.249,
-      "ErrorNs": 4.519,
-      "StdDevNs": 5.204,
+      "MeanNs": 177.034,
+      "ErrorNs": 2.342,
+      "StdDevNs": 2.191,
       "AllocatedBytes": 864
     },
     {
       "Scenario": "ThousandUsers",
       "Mapper": "Mapperly",
-      "MeanNs": 232746.695,
-      "ErrorNs": 6250.297,
-      "StdDevNs": 9355.152,
+      "MeanNs": 210346.576,
+      "ErrorNs": 2852.233,
+      "StdDevNs": 2667.981,
       "AllocatedBytes": 879984
     },
     {
       "Scenario": "SingleUser",
       "Mapper": "Mapster",
-      "MeanNs": 248.477,
-      "ErrorNs": 4.729,
-      "StdDevNs": 4.424,
+      "MeanNs": 203.478,
+      "ErrorNs": 4.009,
+      "StdDevNs": 3.938,
       "AllocatedBytes": 744
     },
     {
       "Scenario": "ThousandUsers",
       "Mapper": "Mapster",
-      "MeanNs": 248285.642,
-      "ErrorNs": 4876.931,
-      "StdDevNs": 5616.281,
+      "MeanNs": 223427.445,
+      "ErrorNs": 4359.168,
+      "StdDevNs": 3864.289,
       "AllocatedBytes": 759984
     },
     {
       "Scenario": "SingleUser",
       "Mapper": "Twinify",
-      "MeanNs": 207.442,
-      "ErrorNs": 4.092,
-      "StdDevNs": 5.869,
+      "MeanNs": 161.603,
+      "ErrorNs": 2.693,
+      "StdDevNs": 2.519,
       "AllocatedBytes": 744
     },
     {
       "Scenario": "ThousandUsers",
       "Mapper": "Twinify",
-      "MeanNs": 232162.925,
-      "ErrorNs": 3771.679,
-      "StdDevNs": 3528.031,
+      "MeanNs": 180025.697,
+      "ErrorNs": 3588.837,
+      "StdDevNs": 4666.502,
       "AllocatedBytes": 759984
     }
   ],
